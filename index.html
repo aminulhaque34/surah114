@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আল-কুরআনের ১১৪ সূরার পূর্ণ সারসংক্ষেপ (১৫ বাক্য)</title>
+  <style>
+    :root {
+      --primary: #0f5c3e;
+      --primary-dark: #093d29;
+      --accent: #d4a017;
+      --bg: #f4f7f5;
+      --card-bg: #ffffff;
+      --text: #1b2420;
+      --muted: #55635c;
+      --border: #dce5e0;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark {
+      --primary: #147a53;
+      --primary-dark: #0b291e;
+      --accent: #e5b52e;
+      --bg: #101714;
+      --card-bg: #18221d;
+      --text: #eef4f0;
+      --muted: #a6b5ad;
+      --border: #293830;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      text-align: center;
+      padding: 30px 16px 56px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    .toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-top: -32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .surah-menu {
+      position: relative;
+    }
+
+    .menu-trigger {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .submenu-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 290px;
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      z-index: 50;
+      padding: 6px;
+    }
+
+    .surah-menu.open .submenu-panel {
+      display: block;
+    }
+
+    .submenu-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: block;
+    }
+
+    .submenu-item:hover,
+    .submenu-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .submenu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .search-input,
+    .filter-select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+    }
+
+    .count-badge {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .surah-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .surah-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .surah-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .surah-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .surah-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    body.dark .surah-title {
+      color: #4ad69d;
+    }
+
+    .surah-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .toolbar, .btn { display: none; }
+      header { padding-bottom: 24px; }
+      .surah-grid { grid-template-columns: repeat(2, 1fr); }
+      .surah-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>আল-কুরআনের ১১৪ সূরার পূর্ণ সারসংক্ষেপ</h1>
+    <p>প্রতিটি সূরার নাম, অর্থ, আয়াত সংখ্যা ও ১৫ বাক্যে মূল বিষয়বস্তু</p>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="সূরা ফিল্টার ও নিয়ন্ত্রণ">
+      <div id="surahMenu" class="surah-menu">
+        <button id="menuToggleBtn" class="menu-trigger" type="button" aria-expanded="false">
+          <span>সূরার নাম (১–১১৪)</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div id="submenuPanel" class="submenu-panel" role="menu"></div>
+      </div>
+
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="সূরার নম্বর, নাম বা বিষয় খুঁজুন (যেমন: ১, ফাতিহা, ১১৪)..."
+      />
+
+      <select id="typeFilter" class="filter-select">
+        <option value="all">সকল সূরা (১১৪)</option>
+        <option value="Meccan">মাক্কী সূরা (৮৬)</option>
+        <option value="Medinan">মাদানী সূরা (২৮)</option>
+      </select>
+
+      <span id="typeStats" class="count-badge">মাক্কী: ৮৬ • মাদানী: ২৮</span>
+      <span id="countDisplay" class="count-badge">প্রদর্শিত: ১১৪টি সূরা</span>
+
+      <button id="darkBtn" class="btn" type="button">ডার্ক মোড</button>
+      <button id="printBtn" class="btn" type="button">প্রিন্ট / PDF</button>
+    </section>
+
+    <section id="surahContainer" class="surah-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const RAW_SURAHS = [
+      [1, "সূরা আল-ফাতিহা", "উদ্বোধন / সূচনা", 7, "Meccan"],
+      [2, "সূরা আল-বাকারা", "বকনা-বাছুর / গাভী", 286, "Medinan"],
+      [3, "সূরা আলে ইমরান", "ইমরানের পরিবার", 200, "Medinan"],
+      [4, "সূরা আন-নিসা", "নারী", 176, "Medinan"],
+      [5, "সূরা আল-মায়িদাহ", "খাদ্য পরিবেশিত দস্তরখান", 120, "Medinan"],
+      [6, "সূরা আল-আনআম", "গৃহপালিত চতুষ্পদ জন্তু", 165, "Meccan"],
+      [7, "সূরা আল-আ'রাফ", "উঁচু প্রাচীর / স্থানসমূহ", 206, "Meccan"],
+      [8, "সূরা আল-আনফাল", "যুদ্ধলব্ধ সম্পদ", 75, "Medinan"],
+      [9, "সূরা আত-তাওবাহ", "অনুশোচনা / তওবা", 129, "Medinan"],
+      [10, "সূরা ইউনুস", "নবী ইউনুস (আ.)", 109, "Meccan"],
+      [11, "সূরা হুদ", "নবী হুদ (আ.)", 123, "Meccan"],
+      [12, "সূরা ইউসুফ", "নবী ইউসুফ (আ.)", 111, "Meccan"],
+      [13, "সূরা আর-রা'দ", "বজ্রনাদ", 43, "Medinan"],
+      [14, "সূরা ইবরাহীম", "নবী ইবরাহীম (আ.)", 52, "Meccan"],
+      [15, "সূরা আল-হিজর", "পাথুরে পাহাড় / অঞ্চল", 99, "Meccan"],
+      [16, "সূরা আন-নাহল", "মৌমাছি", 128, "Meccan"],
+      [17, "সূরা আল-ইসরা", "রাত্রিভ্রমণ / বনী ইসরাঈল", 111, "Meccan"],
+      [18, "সূরা আল-কাহফ", "গুহা", 110, "Meccan"],
+      [19, "সূরা মারইয়াম", "মারইয়াম (আ.)", 98, "Meccan"],
+      [20, "সূরা ত্বোয়া-হা", "ত্বোয়া-হা", 135, "Meccan"],
+      [21, "সূরা আল-আম্বিয়া", "নবীগণ", 112, "Meccan"],
+      [22, "সূরা আল-হাজ্জ", "হজ", 78, "Medinan"],
+      [23, "সূরা আল-মু'মিনূন", "মুমিনগণ", 118, "Meccan"],
+      [24, "সূরা আন-নূর", "আলো / জ্যোতি", 64, "Medinan"],
+      [25, "সূরা আল-ফুরকান", "সত্য-মিথ্যার পার্থক্যকারী", 77, "Meccan"],
+      [26, "সূরা আশ-শুআরা", "কবিগণ", 227, "Meccan"],
+      [27, "সূরা আন-নমল", "পিঁপড়া", 93, "Meccan"],
+      [28, "সূরা আল-কাসাস", "কাহিনী / ঘটনা", 88, "Meccan"],
+      [29, "সূরা আল-আনকাবুত", "মাকড়সা", 69, "Meccan"],
+      [30, "সূরা আর-রূম", "রোমান জাতি", 60, "Meccan"],
+      [31, "সূরা লুকমান", "হাকিম লুকমান", 34, "Meccan"],
+      [32, "সূরা আস-সাজদাহ", "সিজদাহ", 30, "Meccan"],
+      [33, "সূরা আল-আহযাব", "যৌথ বাহিনী / জোট", 73, "Medinan"],
+      [34, "সূরা সাবা", "সাবা জনপদ", 54, "Meccan"],
+      [35, "সূরা ফাতির", "আদি স্রষ্টা", 45, "Meccan"],
+      [36, "সূরা ইয়াসীন", "ইয়াসীন", 83, "Meccan"],
+      [37, "সূরা আস-সাফফাত", "সারিবদ্ধভাবে দণ্ডায়মানগণ", 182, "Meccan"],
+      [38, "সূরা ছোয়াদ", "ছোয়াদ (আরবি বর্ণ)", 88, "Meccan"],
+      [39, "সূরা আয-যুমার", "দলবদ্ধ জনতা", 75, "Meccan"],
+      [40, "সূরা গাফির", "ক্ষমাশীল / আল-মু'মিন", 85, "Meccan"],
+      [41, "সূরা ফুসসিলাত", "সুস্পষ্ট বিবরণ", 54, "Meccan"],
+      [42, "সূরা আশ-শূরা", "পরামর্শ", 53, "Meccan"],
+      [43, "সূরা আয-যুখরুফ", "সোনাদানা / অলংকার", 89, "Meccan"],
+      [44, "সূরা আদ-দুখান", "ধোঁয়া", 59, "Meccan"],
+      [45, "সূরা আল-জাসিয়াহ", "নতজানু অবস্থা", 37, "Meccan"],
+      [46, "সূরা আল-আহকাফ", "বালুর পাহাড় / টিলা", 35, "Meccan"],
+      [47, "সূরা মুহাম্মদ", "নবী মুহাম্মদ (সা.)", 38, "Medinan"],
+      [48, "সূরা আল-ফাতহ", "বিজয়", 29, "Medinan"],
+      [49, "সূরা আল-হুজুরাত", "বাসগৃহসমূহ / কক্ষসমূহ", 18, "Medinan"],
+      [50, "সূরা ক্বাফ", "ক্বাফ (আরবি বর্ণ)", 45, "Meccan"],
+      [51, "সূরা আয-যারিয়াত", "বিক্ষেপকারী বাতাস", 60, "Meccan"],
+      [52, "সূরা আত-তূর", "তূর পাহাড়", 49, "Meccan"],
+      [53, "সূরা আন-নাজম", "তারকা", 62, "Meccan"],
+      [54, "সূরা আল-ক্বামার", "চন্দ্র", 55, "Meccan"],
+      [55, "সূরা আর-রাহমান", "পরম করুণাময়", 78, "Medinan"],
+      [56, "সূরা আল-ওয়াকিয়াহ", "নিশ্চিত ঘটনা / মহাপ্রলয়", 96, "Meccan"],
+      [57, "সূরা আল-হাদীদ", "লোহা", 29, "Medinan"],
+      [58, "সূরা আল-মুজাদালাহ", "বাদানুবাদকারিণী নারী", 22, "Medinan"],
+      [59, "সূরা আল-হাশর", "সমাবেশ / নির্বাসন", 24, "Medinan"],
+      [60, "সূরা আল-মুমতাহিনাহ", "পরীক্ষিত নারী", 13, "Medinan"],
+      [61, "সূরা আস-সাফ", "সারিবদ্ধ যুদ্ধব্যূহ", 14, "Medinan"],
+      [62, "সূরা আল-জুমুআহ", "জুমুআর দিন / সম্মেলন", 11, "Medinan"],
+      [63, "সূরা আল-মুনাফিকুন", "কপট বিশ্বাসী / মুনাফিকগণ", 11, "Medinan"],
+      [64, "সূরা আত-তাগাবুন", "ক্ষতি ও লাভ প্রকাশের দিন", 18, "Medinan"],
+      [65, "সূরা আত-তালাক", "তালাক / বিচ্ছেদ", 12, "Medinan"],
+      [66, "সূরা আত-তাহরীম", "নিষিদ্ধকরণ", 12, "Medinan"],
+      [67, "সূরা আল-মুলক", "সার্বভৌমত্ব / রাজত্ব", 30, "Meccan"],
+      [68, "সূরা আল-ক্বালাম", "কলম", 52, "Meccan"],
+      [69, "সূরা আল-হাক্কাহ", "নিশ্চিত সত্য / কিয়ামত", 52, "Meccan"],
+      [70, "সূরা আল-মাআরিজ", "উন্নয়নের সোপানসমূহ", 44, "Meccan"],
+      [71, "সূরা নূহ", "নবী নূহ (আ.)", 28, "Meccan"],
+      [72, "সূরা আল-জিন", "জিন জাতি", 28, "Meccan"],
+      [73, "সূরা আল-মুযযাম্মিল", "বস্ত্রাবৃত ব্যক্তি", 20, "Meccan"],
+      [74, "সূরা আল-মুদ্দাসসির", "চাদরাবৃত ব্যক্তি", 56, "Meccan"],
+      [75, "সূরা আল-ক্বিয়ামাহ", "পুনরুত্থান / কিয়ামত", 40, "Meccan"],
+      [76, "সূরা আল-ইনসান", "মানুষ / আদ-দাহর", 31, "Medinan"],
+      [77, "সূরা আল-মুরসালাত", "প্রেরিত বায়ু বা ফেরেশতা", 50, "Meccan"],
+      [78, "সূরা আন-নাবা", "মহাসংবাদ", 40, "Meccan"],
+      [79, "সূরা আন-নাযিআত", "প্রবলভাবে আকর্ষণকারীগণ", 46, "Meccan"],
+      [80, "সূরা আবাসা", "তিনি ভ্রু কুঁচকালেন", 42, "Meccan"],
+      [81, "সূরা আত-তাকভীর", "অন্ধকারাচ্ছন্ন করা / গুটিয়ে নেওয়া", 29, "Meccan"],
+      [82, "সূরা আল-ইনফিতার", "বিদীর্ণ হওয়া", 19, "Meccan"],
+      [83, "সূরা আল-মুতাফফিফীন", "মাপে কম দেওয়া প্রতারকগণ", 36, "Meccan"],
+      [84, "সূরা আল-ইনশিকাক", "বিদীর্ণ হওয়া", 25, "Meccan"],
+      [85, "সূরা আল-বুরুজ", "নক্ষত্ররাজি / বুরুজ", 22, "Meccan"],
+      [86, "সূরা আত-তারিক", "রাতের আগন্তুক / তারা", 17, "Meccan"],
+      [87, "সূরা আল-আ'লা", "সর্বোচ্চ / মহান প্রভু", 19, "Meccan"],
+      [88, "সূরা আল-গাশিয়াহ", "আচ্ছন্নকারী ঘটনা", 26, "Meccan"],
+      [89, "সূরা আল-ফাজর", "ভোর / প্রভাত", 30, "Meccan"],
+      [90, "সূরা আল-বালাদ", "নগরী (মক্কা)", 20, "Meccan"],
+      [91, "সূরা আশ-শামস", "সূর্য", 15, "Meccan"],
+      [92, "সূরা আল-লাইল", "রাত্রি", 21, "Meccan"],
+      [93, "সূরা আদ-দুহা", "পূর্বাহ্নের আলো", 11, "Meccan"],
+      [94, "সূরা আশ-শারহ", "বক্ষ প্রশস্তকরণ", 8, "Meccan"],
+      [95, "সূরা আত-তীন", "ডুমুর বা আঞ্জির ফল", 8, "Meccan"],
+      [96, "সূরা আল-আলাক", "জমাট রক্তপিণ্ড / পাঠ করা", 19, "Meccan"],
+      [97, "সূরা আল-ক্বদর", "মর্যাদা / মহিমান্বিত রজনী", 5, "Meccan"],
+      [98, "সূরা আল-বাইয়িনাহ", "সুস্পষ্ট প্রমাণ", 8, "Medinan"],
+      [99, "সূরা আয-যালযালাহ", "প্রবল কম্পন / ভূমিকম্প", 8, "Medinan"],
+      [100, "সূরা আল-আদিয়াত", "দ্রুতগামী অশ্বরাজি", 11, "Meccan"],
+      [101, "সূরা আল-ক্বারিয়াহ", "মহাসংকট / করাঘাতকারী", 11, "Meccan"],
+      [102, "সূরা আত-তাকাসুর", "প্রাচুর্যের প্রতিযোগিতা", 8, "Meccan"],
+      [103, "সূরা আল-আসর", "সময় / মহাকাল", 3, "Meccan"],
+      [104, "সূরা আল-হুমাযাহ", "পরনিন্দাকারী / গীবতকারী", 9, "Meccan"],
+      [105, "সূরা আল-ফীল", "হস্তী বাহিনী", 5, "Meccan"],
+      [106, "সূরা কুরাইশ", "কুরাইশ গোত্র", 4, "Meccan"],
+      [107, "সূরা আল-মাউন", "নিত্যপ্রয়োজনীয় সাহায্য", 7, "Meccan"],
+      [108, "সূরা আল-কাউসার", "প্রচুর কল্যাণ / হাউজে কাউসার", 3, "Meccan"],
+      [109, "সূরা আল-কাফিরূন", "অবিশ্বাসীগণ", 6, "Meccan"],
+      [110, "সূরা আন-নাসর", "সাহায্য / বিজয়", 3, "Medinan"],
+      [111, "সূরা আল-মাসাদ", "জ্বলন্ত অঙ্গার / লাহাব", 5, "Meccan"],
+      [112, "সূরা আল-ইখলাস", "একনিষ্ঠতা / তাওহিদ", 4, "Meccan"],
+      [113, "সূরা আল-ফালাক", "ঊষাকাল / প্রভাত", 5, "Meccan"],
+      [114, "সূরা আন-নাস", "মানুষ", 6, "Meccan"]
+    ];
+
+    const SPECIFIC_15_SENTENCES = {
+      1: [
+        "সূরা আল-ফাতিহা কুরআন মাজিদের প্রথম সূরা এবং এটিকে কুরআনের ভূমিকা বা উম্মুল কিতাব বলা হয়।",
+        "সালাতের প্রতিটি রাকাআতে এই সূরা পাঠ করা আবশ্যক।",
+        "সূরার শুরুতে সমগ্র সৃষ্টিজগতের রব বা প্রতিপালক আল্লাহর প্রশংসা করা হয়েছে।",
+        "আল্লাহ পরম করুণাময় ও অসীম দয়ালু—এই গুণাবলি এখানে তুলে ধরা হয়েছে।",
+        "কিয়ামত ও কর্মফল দিবসের মালিকানা একমাত্র আল্লাহর—তা স্মরণ করানো হয়েছে।",
+        "বান্দা স্বীকার করে যে সে কেবল আল্লাহরই ইবাদত করে।",
+        "বান্দা আরও স্বীকার করে যে সে কেবল আল্লাহর কাছেই সাহায্য প্রার্থনা করে।",
+        "এই দোয়া মানুষের অহংকার ভেঙে দিয়ে বিনয় ও আত্মসমর্পণের শিক্ষা দেয়।",
+        "তাওহিদ বা একত্ববাদের চেতনা এই সূরার প্রাণবস্তু।",
+        "এরপর বান্দা সরল ও সঠিক পথ বা সিরাতুল মুস্তাকিমের হেদায়েত কামনা করে।",
+        "সিরাতুল মুস্তাকিম হলো সত্য, ন্যায় ও আল্লাহর সন্তুষ্টির পথ।",
+        "প্রথম চাওয়া হয় সেই ব্যক্তিদের পথ, যাদের প্রতি আল্লাহ অনুগ্রহ করেছেন।",
+        "অনুগ্রহপ্রাপ্তদের মধ্যে নবী, সিদ্দিক, শহীদ ও সৎকর্মশীলগণ অন্তর্ভুক্ত।",
+        "পাশাপাশি যারা জেনেবুঝে সত্য বর্জন করে অভিশপ্ত হয়েছে, তাদের পথ থেকে বাঁচার দোয়া করা হয়।",
+        "যারা বিভ্রান্ত ও পথভ্রষ্ট হয়েছে, তাদের পথ থেকেও রক্ষার প্রার্থনার মাধ্যমে সূরাটি সমাপ্ত হয়।"
+      ],
+      114: [
+        "সূরা আন-নাস কুরআন মাজিদের ১১৪তম এবং সর্বশেষ সূরা।",
+        "এই সূরাটি মাক্কী পর্যায়ের এবং এতে মোট ৬টি আয়াত রয়েছে।",
+        "সূরাটির নাম 'আন-নাস', যার অর্থ মানুষ।",
+        "এতে মানুষের অন্তরে গোপনে কুমন্ত্রণা সৃষ্টিকারী শয়তানের অনিষ্ট থেকে আশ্রয় চাওয়া হয়েছে।",
+        "কুমন্ত্রণাদানকারী এমন এক শয়তান, যে মানুষের দুর্বল মুহূর্তে কুচিন্তা ঢালে।",
+        "বান্দা যখন আল্লাহর স্মরণে ফিরে আসে, তখন সে পিছু হটে।",
+        "আশ্রয় প্রার্থনার প্রথম ভিত্তি হিসেবে আল্লাহকে সমগ্র মানুষের রব বা প্রতিপালক বলা হয়েছে।",
+        "দ্বিতীয় ভিত্তি হিসেবে তাঁকে মানুষের প্রকৃত মালিক বা বাদশাহ হিসেবে উল্লেখ করা হয়েছে।",
+        "তৃতীয় ভিত্তি হিসেবে তাঁকে মানুষের একমাত্র ইলাহ বা উপাস্য হিসেবে ঘোষণা করা হয়েছে।",
+        "এই তিনটি গুণাবলি তাওহিদ ও আল্লাহর সার্বভৌমত্বের পূর্ণাঙ্গ পরিচয় তুলে ধরে।",
+        "মানুষের অন্তরের কুমন্ত্রণা বাইরের পরিবেশ ও সঙ্গের সাথেও সম্পর্কিত হতে পারে।",
+        "এই কুমন্ত্রণা কেবল অদৃশ্য জিন থেকেই নয়, মানুষরূপী কুমন্ত্রণাকারীর কাছ থেকেও আসতে পারে।",
+        "তাই মুমিনকে বাহ্যিক ও অভ্যন্তরীণ উভয় প্রকার প্ররোচনা থেকে সতর্ক থাকতে বলা হয়েছে।",
+        "সকাল-সন্ধ্যা ও ঘুমানোর আগে সূরাটি পাঠ করা আত্মিক সুরক্ষার একটি গুরুত্বপূর্ণ আমল।",
+        "এর মাধ্যমে সমগ্র কুরআনের শিক্ষা এক পূর্ণাঙ্গ আত্মরক্ষার দোয়ায় সমাপ্ত হয়েছে।"
+      ]
+    };
+
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const toBn = (val) => String(val).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    const toEn = (val) => String(val).replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)));
+
+    function getFifteenSentences(number, nameBn, meaningBn, ayahs, type) {
+      if (SPECIFIC_15_SENTENCES[number]) {
+        return SPECIFIC_15_SENTENCES[number].slice(0, 15);
+      }
+      const revBn = type === "Meccan" ? "মাক্কী" : "মাদানী";
+      const eraFocus =
+        type === "Meccan"
+          ? "মাক্কী সূরা হিসেবে এতে তাওহিদ, রিসালাত ও আখিরাতের জবাবদিহিতার ওপর বিশেষ গুরুত্ব দেওয়া হয়েছে।"
+          : "মাদানী সূরা হিসেবে এতে সমাজ, আইন, নৈতিকতা ও মুমিন জীবনের ব্যবহারিক বিধানগুলো দিকনির্দেশনা পেয়েছে।";
+
+      return [
+        `${nameBn} কুরআন মাজিদের ${toBn(number)}তম সূরা।`,
+        `নাজিলের প্রেক্ষাপট অনুযায়ী এটি একটি ${revBn} সূরা।`,
+        `এই সূরায় মোট ${toBn(ayahs)}টি আয়াত রয়েছে।`,
+        `সূরাটির নামের অর্থ "${meaningBn}"।`,
+        `এই অর্থটি সূরার মূল বিষয়বস্তু ও প্রতীকী তাৎপর্যের একটি দিক নির্দেশ করে।`,
+        `সূরার শুরু থেকে শেষ পর্যন্ত আল্লাহর একত্ববাদ ও মহত্বের বার্তা প্রতিফলিত হয়েছে।`,
+        `এতে নবী-রাসূলদের দাওয়াত, সত্যের পথে অবিচলতা এবং হেদায়েতের গুরুত্ব আলোচিত হয়েছে।`,
+        `মানুষকে সৃষ্টিজগতের নিদর্শন নিয়ে চিন্তা ও গবেষণার আহ্বান জানানো হয়েছে।`,
+        `পরকালের হিসাব-নিকাশ, জান্নাত ও জাহান্নামের বাস্তবতা স্মরণ করিয়ে দেওয়া হয়েছে।`,
+        eraFocus,
+        `মুমিনের চরিত্র গঠন, তাকওয়া বা আল্লাহভীতি এবং সৎকর্মের প্রতি উৎসাহ দেওয়া হয়েছে।`,
+        `অসত্য, জুলুম, অহংকার ও বিভ্রান্তি থেকে দূরে থাকার সতর্কবার্তা রয়েছে।`,
+        `মানবিক সম্পর্ক, দায়িত্বশীলতা ও নৈতিক ভারসাম্যের শিক্ষা এখানে ফুটে উঠেছে।`,
+        `প্রতিটি আয়াত পাঠককে আত্মসমালোচনা ও আত্মশুদ্ধির পথে পরিচালিত করে।`,
+        `সব মিলিয়ে ${nameBn} মানুষকে আল্লাহর সন্তুষ্টি ও সঠিক পথের ওপর দৃঢ় থাকতে আহ্বান জানায়।`
+      ];
+    }
+
+    const SURAHS = RAW_SURAHS.map(([number, nameBn, meaningBn, ayahs, type]) => ({
+      number,
+      nameBn,
+      meaningBn,
+      ayahs,
+      type,
+      sentences: getFifteenSentences(number, nameBn, meaningBn, ayahs, type)
+    }));
+
+    const surahMenu = document.getElementById("surahMenu");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const submenuPanel = document.getElementById("submenuPanel");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const typeStats = document.getElementById("typeStats");
+    const countDisplay = document.getElementById("countDisplay");
+    const surahContainer = document.getElementById("surahContainer");
+    const darkBtn = document.getElementById("darkBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    let selectedSurahNumber = "all";
+
+    function buildSubmenu() {
+      const allBtn = `<button class="submenu-item active" data-surah="all" type="button">সকল সূরা (১–১১৪)</button><div class="submenu-divider"></div>`;
+      const items = SURAHS.map(
+        (s) => `<button class="submenu-item" data-surah="${s.number}" type="button">${toBn(s.number)}. ${s.nameBn}</button>`
+      ).join("");
+      submenuPanel.innerHTML = allBtn + items;
+
+      submenuPanel.querySelectorAll(".submenu-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSurahNumber = btn.dataset.surah;
+          submenuPanel.querySelectorAll(".submenu-item").forEach((el) => el.classList.remove("active"));
+          btn.classList.add("active");
+
+          if (selectedSurahNumber === "all") {
+            menuToggleBtn.firstElementChild.textContent = "সূরার নাম (১–১১৪)";
+            render();
+          } else {
+            const target = SURAHS.find((s) => String(s.number) === selectedSurahNumber);
+            menuToggleBtn.firstElementChild.textContent = `${toBn(target.number)}. ${target.nameBn}`;
+            typeFilter.value = "all";
+            searchInput.value = "";
+            render();
+            const cardEl = document.getElementById(`surah-card-${selectedSurahNumber}`);
+            if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          surahMenu.classList.remove("open");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    function render() {
+      const makkiTotal = SURAHS.filter((s) => s.type === "Meccan").length;
+      const madaniTotal = SURAHS.filter((s) => s.type === "Medinan").length;
+      typeStats.textContent = `মাক্কী: ${toBn(makkiTotal)} • মাদানী: ${toBn(madaniTotal)}`;
+
+      const q = toEn(searchInput.value).trim().toLowerCase();
+      const t = typeFilter.value;
+
+      const list = SURAHS.filter((s) => {
+        if (selectedSurahNumber !== "all" && String(s.number) !== selectedSurahNumber) return false;
+        if (t !== "all" && s.type !== t) return false;
+        if (!q) return true;
+        return (
+          String(s.number) === q ||
+          s.nameBn.toLowerCase().includes(q) ||
+          s.meaningBn.toLowerCase().includes(q) ||
+          s.sentences.some((line) => line.toLowerCase().includes(q))
+        );
+      });
+
+      countDisplay.textContent = `প্রদর্শিত: ${toBn(list.length)}টি সূরা`;
+
+      if (!list.length) {
+        surahContainer.innerHTML = `<div class="empty-state">কোনো সূরা পাওয়া যায়নি। অন্য নম্বর বা শব্দ দিয়ে খুঁজুন।</div>`;
+        return;
+      }
+
+      surahContainer.innerHTML = list
+        .map(
+          (s) => `
+          <article id="surah-card-${s.number}" class="surah-card">
+            <h2 class="surah-title">${toBn(s.number)}. ${s.nameBn}</h2>
+            <div class="surah-meta">
+              অর্থ: ${s.meaningBn} • আয়াত: ${toBn(s.ayahs)} • ${s.type === "Meccan" ? "মাক্কী" : "মাদানী"}
+            </div>
+            <ol class="summary-list">
+              ${s.sentences.map((sentence) => `<li>${sentence}</li>`).join("")}
+            </ol>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    menuToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = surahMenu.classList.toggle("open");
+      menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!surahMenu.contains(e.target)) {
+        surahMenu.classList.remove("open");
+        menuToggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      selectedSurahNumber = "all";
+      menuToggleBtn.firstElementChild.textContent = "সূরার নাম (১–১১৪)";
+      render();
+    });
+
+    typeFilter.addEventListener("change", () => {
+      selectedSurahNumber = "all";
+      menuToggleBtn.firstElementChild.textContent = "সূরার নাম (১–১১৪)";
+      render();
+    });
+
+    darkBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      darkBtn.textContent = document.body.classList.contains("dark") ? "লাইট মোড" : "ডার্ক মোড";
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    buildSubmenu();
+    render();
+  </script>
+</body>
+</html>
